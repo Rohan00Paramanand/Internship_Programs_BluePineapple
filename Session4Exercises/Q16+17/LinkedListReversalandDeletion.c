@@ -1,4 +1,4 @@
-// Reverse a linked list
+// Reverse a linked list and delete a node from it
 
 #include <stdio.h>
 #include <stdlib.h>
