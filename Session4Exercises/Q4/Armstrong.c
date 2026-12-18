@@ -1,4 +1,4 @@
-// Check if a number if an Armstrong number
+// Check if a number is an Armstrong number
 
 #include <stdio.h>
 #include <math.h>
