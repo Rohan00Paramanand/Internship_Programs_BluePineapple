@@ -1,4 +1,3 @@
-
 # Reverse a linked list and delete a node from it
 
 class Node:

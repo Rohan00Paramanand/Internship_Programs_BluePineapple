@@ -15,10 +15,10 @@ def is_armstrong():
         count += 1
         numCopy //= 10
 
-    if num == 2:
+    if count == 2:
         return False
 
-    elif num == 1:
+    elif count == 1:
         return True
 
     else:

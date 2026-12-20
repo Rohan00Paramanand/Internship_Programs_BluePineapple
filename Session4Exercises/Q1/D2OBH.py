@@ -7,38 +7,50 @@ def conversion():
         dec = int(input("Enter a number: "))
     except ValueError:
         return "Please enter a valid number"
+
+    if dec == 0:
+        return "Octal: 0\nHexadecimal: 0\nBinary: 0"
     
     decCopyOctal = dec
     decCopyHex = dec
     decCopyBin = dec
-    
-    print("Octal: ", end="")
+
+    octalResult = ""
     while decCopyOctal > 0:
-        print(decCopyOctal % 8, end="")
+        octalResult = str((decCopyOctal % 8)) + octalResult
         decCopyOctal //= 8
+
+    print(f"Octal: {octalResult}")
         
     print()
 
-    
-    print("Hexadecimal: ", end="")
+
+    hexResult = ""    
+    hexDigit = ""
     while decCopyHex > 0:
         remainder = decCopyHex % 16
         match (remainder):
-            case 10: print("A", end="")
-            case 11: print("B", end="")
-            case 12: print("C", end="")
-            case 13: print("D", end="")
-            case 14: print("E", end="")
-            case 15: print("F", end="")
-            case _: print(remainder, end="")
+            case 10: hexDigit = "A"
+            case 11: hexDigit = "B"
+            case 12: hexDigit = "C"
+            case 13: hexDigit = "D"
+            case 14: hexDigit = "E"
+            case 15: hexDigit = "F"
+            case _: hexDigit = remainder
+
+        hexResult = str(hexDigit) + hexResult
         decCopyHex //= 16
-        
+
+    print(f"Hexadecimal: {hexResult}")
+    
     print()
 
-    print("Binary: ", end="")
+    binaryResult = ""
     while decCopyBin > 0:
-        print(decCopyBin % 2, end="")
+        binaryResult = str((decCopyBin % 2)) + binaryResult
         decCopyBin //= 2
+
+    print(f"Binary: {binaryResult}")
 
     print()
 
