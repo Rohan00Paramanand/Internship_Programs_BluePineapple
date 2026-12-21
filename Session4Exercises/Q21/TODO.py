@@ -4,7 +4,7 @@ import json
 
 def read_data():
     try:
-        with open("list.json", "r", encoding="utf-8") as file:
+        with open("Session4Exercises/Q21/list.json", "r", encoding="utf-8") as file:
             data = json.load(file)
             return data
 
@@ -17,7 +17,7 @@ def read_data():
 
 def write_data(tasks):
     try:
-        with open("list.json", "w", encoding="utf-8") as file:
+        with open("Session4Exercises/Q21/list.json", "w", encoding="utf-8") as file:
             json.dump(tasks, file, indent=4)
     except Exception as e:
         return f"An exception occurred: {e}"
