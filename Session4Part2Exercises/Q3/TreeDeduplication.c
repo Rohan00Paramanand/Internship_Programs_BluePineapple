@@ -3,6 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int seen[256];
+int iterator = 0;
+
 struct Node {
     int data;
     struct Node *left;
@@ -43,6 +46,39 @@ struct Node* createTree() {
     newNode->right = createTree();
 
     return newNode;
+}
+
+bool contains(const int arr[], size_t size, int target) {
+    for (size_t i = 0; i < size; i++) {
+        if (arr[i] == target) {
+            return true;
+        }
+    }
+    return false;
+}
+
+struct Node* removeDuplicates(struct Node* root) {
+    if (root == NULL) {
+        return NULL;
+    }
+
+    if (!contains(seen, 256, root->data)) {
+        seen[iterator++] = root->data;
+    }
+    else {
+
+        if (root->left && !root->right) {
+            root = root->left;
+        } else if (root->right && !root->left) {
+            root = root->right;
+        } else if (root->left && root->right) {
+            struct Node* temp = root;
+            root = root->left;
+            root->right = temp->right;
+        } else {
+            free(root);
+        }
+    }
 }
 
 void inorder(struct Node* root) {
